@@ -35,20 +35,21 @@ class Player(Gamesprite):
         if keys[K_DOWN] and self.rect.y < win_height:
             self.rect.y += self.speed
 
-
-racket1 = Player('racket.png', 0, 250, 50, 150, 4)
-racket2 = Player('racket.png', 650, 250, 50, 150, 4)
-ball = Gamesprite('tenis_ball.png', 350, 250, 50, 50, 4)
+img_racket = 'racket.png'
+img_ball = 'tenis_ball.png'
+racket1 = Player(img_racket, 0, 250, 50, 150, 4)
+racket2 = Player(img_racket, 650, 250, 50, 150, 4)
+ball = Gamesprite(img_ball, 350, 250, 50, 50, 4)
 
 run = True
-finish = False
+selesai = False
 while run:
 
     for e in event.get():
         if e.type == QUIT:
             run = False
 
-    if finish != True:
+    if selesai != True:
         window.blit(background, (0,0))
         racket1.reset()
         racket2.reset()
